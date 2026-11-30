@@ -5,7 +5,7 @@ from . import views
 
 app_name = 'onlinecourse'
 urlpatterns = [
-    # route is a string contains a URL pattern
+    # route is a string containing a URL pattern
     # view refers to the view function
     # name the URL
     path(route='', view=views.CourseListView.as_view(), name='index'),
@@ -17,8 +17,10 @@ urlpatterns = [
     # ex: /enroll/5/
     path('<int:course_id>/enroll/', views.enroll, name='enroll'),
 
-    # <HINT> Create a route for submit view
+    # Submit exam: /onlinecourse/5/submit/
+    path('<int:course_id>/submit/', views.submit, name='submit'),
+    # Show exam result: /onlinecourse/course/5/submission/3/result/
+    path('course/<int:course_id>/submission/<int:submission_id>/result/',
+         views.show_exam_result, name='exam_result'),
 
-    # <HINT> Create a route for show_exam_result view
-
- ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
